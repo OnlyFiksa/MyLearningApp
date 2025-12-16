@@ -1,0 +1,176 @@
+﻿<UserControl x:Class="MyLearningApp.Views.MyQuizView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1100" Background="White">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="AccentGreen" Color="#10B981"/>
+        <SolidColorBrush x:Key="PrimaryNavy" Color="#1E293B"/>
+
+        <Style x:Key="FilterButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}" CornerRadius="10">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="#1E293B"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#1E293B"/>
+                                <Setter TargetName="Border" Property="BorderThickness" Value="1.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="30">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,25">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="TabAll" Content="All" GroupName="FilterQuiz" IsChecked="True" Style="{StaticResource FilterButtonStyle}" Click="Filter_Click" Tag="All"/>
+                        <Border Width="15"/>
+                        <RadioButton x:Name="TabFinished" Content="Finished" GroupName="FilterQuiz" Style="{StaticResource FilterButtonStyle}" Click="Filter_Click" Tag="Finished"/>
+                        <Border Width="15"/>
+                        <RadioButton x:Name="TabUnfinished" Content="Unfinished" GroupName="FilterQuiz" Style="{StaticResource FilterButtonStyle}" Click="Filter_Click" Tag="Unfinished"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" x:Name="QuizList">
+
+                    <Border Tag="Finished" Background="White" CornerRadius="15" Padding="20" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#B0B0B0" BlurRadius="15" ShadowDepth="3" Opacity="0.15"/>
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                                <Image Source="/Assets/icon - exam.png" Width="30"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="Discrete Mathematics" FontWeight="Bold" FontSize="16" Foreground="{StaticResource PrimaryNavy}"/>
+                                <TextBlock Text="Quiz: Proposional Logic" FontSize="13" Foreground="#64748B" Margin="0,3,0,3"/>
+                                <TextBlock Text="1 Desember 2025" FontSize="11" Foreground="#94A3B8"/>
+                            </StackPanel>
+                            <Button Grid.Column="2" Content="Finished" Width="120" Height="45" 
+                                    Background="{StaticResource AccentGreen}" Foreground="White" FontWeight="Bold" FontSize="13"
+                                    BorderThickness="0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="ItemEcommerce" Tag="Unfinished" Background="White" CornerRadius="15" Padding="20" Margin="0,0,0,20"
+                            Cursor="Hand" MouseLeftButtonDown="ItemEcommerce_MouseDown">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#B0B0B0" BlurRadius="15" ShadowDepth="3" Opacity="0.15"/>
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                                <Image Source="/Assets/icon - exam.png" Width="30"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="E-commerce" FontWeight="Bold" FontSize="16" Foreground="{StaticResource PrimaryNavy}"/>
+                                <TextBlock Text="Quiz: B2B Implementation" FontSize="13" Foreground="#64748B" Margin="0,3,0,3"/>
+                                <TextBlock Text="1 Desember 2025" FontSize="11" Foreground="#94A3B8"/>
+                            </StackPanel>
+
+                            <Button x:Name="BtnStatusEcommerce" Grid.Column="2" Content="Unfinished" Width="120" Height="45" 
+                                    Background="White" Foreground="{StaticResource PrimaryNavy}" FontWeight="Bold" FontSize="13"
+                                    BorderThickness="0" IsHitTestVisible="False">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.2"/>
+                                </Button.Effect>
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid x:Name="PopupStartQuiz" Visibility="Collapsed">
+            <Border Background="Black" Opacity="0.4"/>
+
+            <Border Background="White" CornerRadius="15" Width="420" Height="220" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="20" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Are you sure to start quiz?" FontWeight="Bold" FontSize="18" 
+                               Foreground="{StaticResource PrimaryNavy}" TextAlignment="Center" Margin="0,0,0,30"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Content="Cancel" Background="White" Foreground="{StaticResource PrimaryNavy}"
+                                BorderBrush="{StaticResource PrimaryNavy}" BorderThickness="1.5" Height="45" Margin="0,0,10,0"
+                                Cursor="Hand" Click="BtnCancelPopup_Click" FontWeight="SemiBold" FontSize="14">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button Grid.Column="1" Content="Yes, Start" Background="{StaticResource PrimaryNavy}" Foreground="White"
+                                BorderThickness="0" Height="45" Margin="10,0,0,0"
+                                Cursor="Hand" Click="BtnConfirmStart_Click" FontWeight="SemiBold" FontSize="14">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+    </Grid>
+</UserControl>

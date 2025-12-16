@@ -1,0 +1,84 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\2423222 1.png" />
+    <None Remove="Assets\5809245 1.png" />
+    <None Remove="Assets\Avatar Profil.png" />
+    <None Remove="Assets\Icon - Academic Profile.png" />
+    <None Remove="Assets\Icon - Assignment Navy.png" />
+    <None Remove="Assets\Icon - Assignment.png" />
+    <None Remove="Assets\Icon - Attention.png" />
+    <None Remove="Assets\Icon - Chart White.png" />
+    <None Remove="Assets\Icon - Course Navy.png" />
+    <None Remove="Assets\Icon - Course.png" />
+    <None Remove="Assets\Icon - Dashboard Navy.png" />
+    <None Remove="Assets\Icon - Dashboard White.png" />
+    <None Remove="Assets\Icon - Exam Navy.png" />
+    <None Remove="Assets\Icon - Exam.png" />
+    <None Remove="Assets\Icon - file.png" />
+    <None Remove="Assets\Icon - Green Checklist.png" />
+    <None Remove="Assets\Icon - Logout.png" />
+    <None Remove="Assets\Icon - Password.png" />
+    <None Remove="Assets\Icon - Search.png" />
+    <None Remove="Assets\Icon - User.png" />
+    <None Remove="Assets\Image Course Discrete Mathematics.jpg" />
+    <None Remove="Assets\Image Course E-Commerce.jpg" />
+    <None Remove="Assets\Image Course HCI.jpg" />
+    <None Remove="Assets\Image Course Management Information System.jpg" />
+    <None Remove="Assets\Image Login.png" />
+    <None Remove="Assets\Logo AeU.png" />
+    <None Remove="Assets\Logo MyLearning.png" />
+    <None Remove="Assets\Overview Material.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3595.46" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icon - Assignment Navy.png" />
+    <Resource Include="Assets\Icon - Assignment.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Avatar Profil.png" />
+    <Resource Include="Assets\Icon - Academic Profile.png" />
+    <Resource Include="Assets\Icon - Attention.png" />
+    <Resource Include="Assets\Icon - Chart White.png" />
+    <Resource Include="Assets\Icon - Course Navy.png" />
+    <Resource Include="Assets\Icon - Course.png" />
+    <Resource Include="Assets\Icon - Dashboard Navy.png" />
+    <Resource Include="Assets\Icon - Dashboard White.png" />
+    <Resource Include="Assets\Icon - Exam Navy.png" />
+    <Resource Include="Assets\Icon - Exam.png" />
+    <Resource Include="Assets\Icon - file.png" />
+    <Resource Include="Assets\Icon - Green Checklist.png" />
+    <Resource Include="Assets\Icon - Logout.png" />
+    <Resource Include="Assets\Icon - Password.png" />
+    <Resource Include="Assets\Icon - Search.png" />
+    <Resource Include="Assets\Icon - User.png" />
+    <Resource Include="Assets\Image Course Discrete Mathematics.jpg" />
+    <Resource Include="Assets\Image Course E-Commerce.jpg" />
+    <Resource Include="Assets\Image Course HCI.jpg" />
+    <Resource Include="Assets\Image Course Management Information System.jpg" />
+    <Resource Include="Assets\Image Login.png" />
+    <Resource Include="Assets\Logo AeU.png" />
+    <Resource Include="Assets\Logo MyLearning.png" />
+    <Resource Include="Assets\Overview Material.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\Materi\CDM300 - CHAPTER 1 - SET.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

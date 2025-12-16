@@ -1,0 +1,181 @@
+﻿<UserControl x:Class="MyLearningApp.Views.CourseDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="768" d:DesignWidth="1100" Background="White">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,30">
+            <Button x:Name="BtnBack" Content="←" FontSize="30" FontWeight="Bold" Background="Transparent" BorderThickness="0" Foreground="{StaticResource PrimaryNavy}" Cursor="Hand" Click="BtnBack_Click"/>
+            <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="COURSE" FontWeight="Bold" FontSize="20" Foreground="{StaticResource PrimaryNavy}"/>
+                <TextBlock Text="Discrete Mathematics" FontSize="14" Foreground="Gray"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <Border Tag="1" MouseLeftButtonDown="ChapterCard_Click" Cursor="Hand"
+                        Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                            <Image Source="/Assets/Icon - Course.png" Width="30"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Chapter 1" FontWeight="Bold" FontSize="14" Foreground="{StaticResource PrimaryNavy}"/>
+                            <TextBlock Text="Set Theory" FontSize="13" Foreground="Black" Margin="0,2,0,2"/>
+                            <TextBlock Text="Click card to open material >" FontSize="11" Foreground="Gray"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="Mark as Read" Tag="1"
+                                Background="White" Foreground="Gray" FontWeight="Bold" FontSize="11"
+                                Width="110" Height="40" BorderThickness="0" Cursor="Hand" 
+                                Click="BtnMarkAsRead_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.2"/>
+                            </Button.Effect>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Border Tag="2" MouseLeftButtonDown="ChapterCard_Click" Cursor="Hand"
+                        Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                            <Image Source="/Assets/Icon - Course.png" Width="30"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Chapter 2" FontWeight="Bold" FontSize="14" Foreground="{StaticResource PrimaryNavy}"/>
+                            <TextBlock Text="Logic and Proofs" FontSize="13" Foreground="Black" Margin="0,2,0,2"/>
+                            <TextBlock Text="Click card to open material >" FontSize="11" Foreground="Gray"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="Mark as Read" Tag="2"
+                                Background="White" Foreground="Gray" FontWeight="Bold" FontSize="11"
+                                Width="110" Height="40" BorderThickness="0" Cursor="Hand" 
+                                Click="BtnMarkAsRead_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.2"/>
+                            </Button.Effect>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Border Tag="3" MouseLeftButtonDown="ChapterCard_Click" Cursor="Hand"
+                        Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                            <Image Source="/Assets/Icon - Course.png" Width="30"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Chapter 3" FontWeight="Bold" FontSize="14" Foreground="{StaticResource PrimaryNavy}"/>
+                            <TextBlock Text="Graph Theory" FontSize="13" Foreground="Black" Margin="0,2,0,2"/>
+                            <TextBlock Text="Click card to open material >" FontSize="11" Foreground="Gray"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="Mark as Read" Tag="3"
+                                Background="White" Foreground="Gray" FontWeight="Bold" FontSize="11"
+                                Width="110" Height="40" BorderThickness="0" Cursor="Hand" 
+                                Click="BtnMarkAsRead_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.2"/>
+                            </Button.Effect>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Border Tag="4" MouseLeftButtonDown="ChapterCard_Click" Cursor="Hand"
+                        Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,0,15">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="60" Height="60" CornerRadius="30" Background="{StaticResource PrimaryNavy}" Margin="0,0,20,0">
+                            <Image Source="/Assets/Icon - Course.png" Width="30"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Chapter 4" FontWeight="Bold" FontSize="14" Foreground="{StaticResource PrimaryNavy}"/>
+                            <TextBlock Text="Tree and Algorithms" FontSize="13" Foreground="Black" Margin="0,2,0,2"/>
+                            <TextBlock Text="Click card to open material >" FontSize="11" Foreground="Gray"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Content="Mark as Read" Tag="4"
+                                Background="White" Foreground="Gray" FontWeight="Bold" FontSize="11"
+                                Width="110" Height="40" BorderThickness="0" Cursor="Hand" 
+                                Click="BtnMarkAsRead_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                            <Button.Effect>
+                                <DropShadowEffect Color="#B0B0B0" BlurRadius="10" ShadowDepth="2" Opacity="0.2"/>
+                            </Button.Effect>
+                        </Button>
+                    </Grid>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
